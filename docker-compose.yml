@@ -1,4 +1,4 @@
-# Production : site statique servi par nginx
+# Production : site statique servi par nginx (non-root, FS en lecture seule)
 services:
   web:
     build:
@@ -6,5 +6,14 @@ services:
       target: prod
     image: flip7-scores:latest
     ports:
-      - "${PORT:-8080}:80"
+      # 127.0.0.1 par défaut : exposer via un reverse proxy HTTPS.
+      # Pour un accès direct : BIND=0.0.0.0 make docker-up
+      - "${BIND:-127.0.0.1}:${PORT:-8080}:8080"
     restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

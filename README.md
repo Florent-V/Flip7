@@ -2,13 +2,32 @@
 
 Application 100 % front-end (Nuxt 3, SPA) pour gérer les scores du jeu **Flip 7**, avec reconnaissance vocale en français (Web Speech API – Chrome, Edge, Safari). Les données sont sauvegardées dans le navigateur (`localStorage`).
 
+## Démarrage
+
 ```bash
-cd flip7
-npm install
+npm ci           # installe les dépendances
 npm run dev      # http://localhost:3000
-npm test         # tests du parseur vocal
+npm test         # tests (vitest)
 npm run generate # site statique dans .output/public
 ```
+
+Toutes les commandes existent aussi via `make` (`make help` pour la liste).
+
+## Docker / production
+
+Le site est statique : nginx (image non-root, FS en lecture seule) sert `.output/public`.
+
+```bash
+make docker-dev      # dev avec HMR, http://localhost:3000
+make prod            # build + lancement prod, http://127.0.0.1:8080
+make docker-update   # rebuild sans cache + redéploiement
+make docker-down     # arrêt
+make audit           # npm audit (prod, high+)
+```
+
+- Le port prod est lié à `127.0.0.1` par défaut : placer un reverse proxy **HTTPS** devant (le micro l'exige). Exposition directe : `BIND=0.0.0.0 make prod`. Port : `PORT=...`.
+- Headers de sécurité (CSP, etc.) : `docker/security-headers.conf`. Activer HSTS (ligne commentée) une fois le HTTPS en place.
+- Ne pas lancer `docker-compose.dev.yml` sur un serveur.
 
 ## Règles gérées
 - Score de la manche = total des cartes ; **raté (bust) = 0** ; **Flip 7 = +15**.

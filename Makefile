@@ -46,7 +46,7 @@ docker-dev-shell: ## Shell dans le conteneur dev
 docker-build: ## Build l'image prod (nginx + site statique)
 	$(COMPOSE_PROD) build --pull
 
-docker-up: ## Démarre la prod en arrière-plan (http://localhost:8080)
+docker-up: ## Démarre la prod en arrière-plan (http://127.0.0.1:8080, BIND=0.0.0.0 pour exposer)
 	$(COMPOSE_PROD) build --pull
 	$(COMPOSE_PROD) up -d
 
