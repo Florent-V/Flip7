@@ -22,7 +22,7 @@ RUN npm run generate
 
 # ---- prod: nginx sert .output/public ----
 # image non-root (user nginx, port 8080)
-FROM nginxinc/nginx-unprivileged:1.30-alpine AS prod
+FROM nginxinc/nginx-unprivileged:1.30-alpine-slim AS prod
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY docker/security-headers.conf /etc/nginx/security-headers.conf
 COPY --from=build /app/.output/public /usr/share/nginx/html
