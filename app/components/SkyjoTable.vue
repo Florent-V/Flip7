@@ -14,7 +14,7 @@
               :style="{ '--hue': (i * 47) % 360 }" @click="sheet = p.id">
             <td class="stick-l who">
               <span class="pname"><i class="dot" />{{ p.name }}</span>
-              <b class="ptot">{{ totals[p.id] }}</b><small class="goal">/ {{ state.target }}</small>
+              <b class="ptot">{{ totals[p.id] }}</b><small class="goal">{{ remainingLabel(totals[p.id] ?? 0, state.target) }}</small>
               <em class="pbar"><i :style="{ width: Math.min(100, Math.max(0, ((totals[p.id] ?? 0) / state.target) * 100)) + '%' }" /></em>
             </td>
             <td v-for="(r, k) in state.rounds" :key="k" class="rd" :class="{ b: r[p.id]?.doubled, f: r[p.id]?.ender && !r[p.id]?.doubled }">

@@ -132,7 +132,7 @@ thead .stick-l { border-left-color: transparent; }
 .grid .dot { display: none; }
 tr.lead .pname::after { content: '👑'; font-size: .75rem; }
 .ptot { font-size: 1.35rem; line-height: 1.15; color: hsl(var(--hue) 75% 66%); }
-.goal { color: var(--muted); font-size: .65rem; margin-left: 2px; }
+.goal { color: var(--muted); font-size: .65rem; margin-left: 4px; }
 .pbar { display: block; height: 4px; background: #ffffff18; border-radius: 9px; overflow: hidden; margin-top: 3px; }
 .pbar i { display: block; height: 100%; background: hsl(var(--hue) 75% 62%); transition: width .5s; }
 .cur b { display: block; font-size: 1.2rem; line-height: 1.1; }

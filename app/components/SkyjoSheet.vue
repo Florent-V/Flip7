@@ -5,7 +5,7 @@
         <button class="icon" aria-label="Joueur précédent" @click="go(-1)">‹</button>
         <div class="who">
           <h3>{{ player.name }}</h3>
-          <small>Total {{ game.totals.value[player.id] }} · fin à {{ game.state.value.target }}</small>
+          <small>Total {{ game.totals.value[player.id] }} · fin à {{ game.state.value.target }} · {{ remainingLabel(game.totals.value[player.id] ?? 0, game.state.value.target) }}</small>
         </div>
         <button class="icon" aria-label="Joueur suivant" @click="go(1)">›</button>
         <button class="icon" aria-label="Fermer" @click="close">✕</button>

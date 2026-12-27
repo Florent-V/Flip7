@@ -31,6 +31,7 @@ make audit           # npm audit (prod, high+)
 
 ## Règles gérées
 - Score de la manche = total des cartes ; **raté (bust) = 0** ; **Flip 7 = +15**.
+- Les points restants avant l’objectif sont affichés pour chaque joueur (Flip 7 et Skyjo).
 - Victoire dès qu'un joueur atteint l'objectif (150/200/250) à la fin d'une manche ; égalité en tête → manche supplémentaire.
 
 ## Commandes vocales
